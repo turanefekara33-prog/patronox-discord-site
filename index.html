@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Patronox Discord Sunucu Tasarım — topluluğunuza özel profesyonel Discord sunucuları.">
+  <title>Patronox | Discord Sunucu Tasarım</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#09080f;--panel:#12101c;--panel2:#181426;--purple:#8b5cf6;--purple2:#a78bfa;--text:#f7f5ff;--muted:#aaa4bb;--line:rgba(167,139,250,.18)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,rgba(112,57,210,.25),transparent 38%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(9,8,15,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-weight:900;letter-spacing:-.7px;font-size:21px}.logo span{color:var(--purple2)}
+    .navlinks{display:flex;gap:27px;color:var(--muted);font-size:13px;font-weight:600}.navlinks a:hover{color:white}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#9b65f6);font-weight:800;font-size:13px;border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 28px rgba(124,58,237,.22);cursor:pointer}
+    .btn.secondary{background:#171322;border:1px solid var(--line);box-shadow:none}
+    .hero{padding:104px 0 82px;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:#c4b5fd;background:rgba(139,92,246,.12);border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.03;letter-spacing:-3px;margin:22px 0 18px}h1 span{background:linear-gradient(90deg,#c4b5fd,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:16px;line-height:1.8;color:var(--muted);max-width:580px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .hero-card{background:linear-gradient(145deg,rgba(139,92,246,.18),rgba(20,17,31,.9) 55%);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 25px 90px rgba(0,0,0,.35);transform:rotate(1deg)}
+    .mock-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:18px}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#8b5cf6}.mock-label{font-size:10px;color:var(--muted);letter-spacing:1px}
+    .server{display:flex;gap:14px;align-items:center;padding:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:15px;margin:10px 0}.server-icon{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#6d28d9,#c084fc);display:grid;place-items:center;font-weight:900;font-size:18px}.server strong{display:block;font-size:13px}.server small{color:var(--muted);font-size:10px}
+    .tag{margin-left:auto;font-size:9px;color:#c4b5fd;background:rgba(139,92,246,.15);padding:6px 8px;border-radius:7px}
+    section{padding:75px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.kicker{color:var(--purple2);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.section-head h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.5px;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7;font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px;min-height:210px;transition:.2s}.card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.5)}
+    .ico{width:44px;height:44px;border-radius:13px;background:rgba(139,92,246,.16);display:grid;place-items:center;font-size:21px;margin-bottom:20px}.card h3{font-size:16px;margin:0 0 9px}.card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{padding:22px;border-left:2px solid var(--purple);background:rgba(255,255,255,.025);border-radius:0 14px 14px 0}.step b{font-size:12px;color:var(--purple2)}.step h3{font-size:15px;margin:10px 0 7px}.step p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+    .order-box{max-width:760px;margin:auto;background:linear-gradient(145deg,#171225,#100e18);border:1px solid var(--line);border-radius:22px;padding:28px}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-size:11px;font-weight:700;color:#d9d3e8;margin-bottom:7px}.field.full{grid-column:1/-1}input,select,textarea{width:100%;background:#0c0a13;border:1px solid rgba(167,139,250,.2);border-radius:10px;padding:13px;color:white;font:inherit;font-size:13px;outline:none}textarea{min-height:105px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--purple)}
+    .form-note{font-size:10px;color:var(--muted);line-height:1.6;grid-column:1/-1}.form-submit{grid-column:1/-1;border:0;color:white}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:72px 0 55px;gap:35px}.grid,.steps{grid-template-columns:1fr 1fr}.navlinks{display:none}}
+    @media(max-width:540px){.wrap{width:min(100% - 28px,1120px)}.grid,.steps,form{grid-template-columns:1fr}.field.full,.form-note,.form-submit{grid-column:auto}nav{height:66px}.hero{padding-top:58px}h1{letter-spacing:-2px}.order-box{padding:18px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#">PATRONOX<span>.</span></a>
+  <div class="navlinks"><a href="#hizmetler">Hizmetler</a><a href="#surec">Nasıl Çalışır?</a><a href="#siparis">Özel Sipariş</a></div>
+  <a class="btn" href="#siparis">Sipariş Oluştur</a>
+</nav></div></header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">✦ Discord sunucu tasarım stüdyosu</div>
+      <h1>Topluluğuna<br><span>yakışan sunucu.</span></h1>
+      <p class="lead">Patronox ile Discord sunucunu sıfırdan, düzenli ve sana özel şekilde oluşturalım. Rol yapından oyun topluluğuna kadar ihtiyaçlarına uygun tasarımlar hazırlıyoruz.</p>
+      <div class="actions"><a class="btn" href="#siparis">Özel Sipariş Ver ↗</a><a class="btn secondary" href="#hizmetler">Hizmetleri İncele</a></div>
+    </div>
+    <div class="hero-card">
+      <div class="mock-top"><div class="dots"><i></i><i></i><i></i></div><div class="mock-label">PATRONOX / SERVER PREVIEW</div></div>
+      <div class="server"><div class="server-icon">P</div><div><strong>Patronox Community</strong><small>Profesyonel sunucu düzeni</small></div><span class="tag">ÖZEL TASARIM</span></div>
+      <div class="server"><div class="server-icon">✦</div><div><strong>Yetkili & Yönetim</strong><small>Roller ve izin sistemi</small></div></div>
+      <div class="server"><div class="server-icon">⌘</div><div><strong>Destek & Başvuru</strong><small>Düzenli kanal yapısı</small></div></div>
+      <div class="server"><div class="server-icon">⚙</div><div><strong>Bot ve Otomasyon</strong><small>İhtiyaca göre yapılandırma</small></div></div>
+    </div>
+  </div>
+
+  <section id="hizmetler"><div class="wrap">
+    <div class="section-head"><div class="kicker">Neler yapıyoruz?</div><h2>Discord sunucunu birlikte kuralım</h2><p>İhtiyacına uygun sunucu yapısını seç. Her tasarım, topluluğunun amacına göre özelleştirilebilir.</p></div>
+    <div class="grid">
+      <article class="card"><div class="ico">🚓</div><h3>FiveM / Roleplay</h3><p>Departmanlar, IC-OOC alanları, başvuru kanalları ve yetkili düzeni.</p></article>
+      <article class="card"><div class="ico">🛡️</div><h3>Polis Departmanı</h3><p>LSPD, VPD, SASP ve diğer departmanlara özel rol ve kanal yapısı.</p></article>
+      <article class="card"><div class="ico">🎮</div><h3>Oyun Topluluğu</h3><p>Oyun grupları, sohbet, etkinlik, duyuru ve destek alanları.</p></article>
+      <article class="card"><div class="ico">⚔️</div><h3>Aile / Çete Sunucusu</h3><p>Üye kayıtları, mülakat, yönetim ve özel ekip kanalları.</p></article>
+      <article class="card"><div class="ico">🤖</div><h3>Bot & Sistem Kurulumu</h3><p>İhtiyaca göre bot kurulumu, otomatik mesajlar ve rol sistemleri.</p></article>
+      <article class="card"><div class="ico">✍️</div><h3>Sana Özel Tasarım</h3><p>Aklındaki sunucuyu anlat; sıfırdan sana uygun bir yapı planlayalım.</p></article>
+    </div>
+  </div></section>
+
+  <section id="surec"><div class="wrap">
+    <div class="section-head"><div class="kicker">Kolay ve net</div><h2>Sipariş süreci nasıl işliyor?</h2><p>Ne istediğini anlat, detayları birlikte netleştirelim.</p></div>
+    <div class="steps">
+      <div class="step"><b>01 / TALEP</b><h3>İhtiyacını anlat</h3><p>Sunucu türünü ve istediğin özellikleri sipariş formuna yaz.</p></div>
+      <div class="step"><b>02 / PLANLAMA</b><h3>Detayları netleştirelim</h3><p>İsteklerini inceleyip kapsamı ve fiyatı seninle görüşelim.</p></div>
+      <div class="step"><b>03 / TESLİMAT</b><h3>Sunucun hazır olsun</h3><p>Anlaşılan tasarımı hazırlayıp teslim edelim.</p></div>
+    </div>
+  </div></section>
+
+  <section id="siparis"><div class="wrap">
+    <div class="section-head"><div class="kicker">Sana özel</div><h2>Özel sipariş oluştur</h2><p>İstediğin Discord sunucusunu tarif et. Formu gönderdiğinde WhatsApp üzerinden sipariş mesajın hazırlanacak.</p></div>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 auto 22px">
+      <a class="btn" href="https://wa.me/905011306752" target="_blank" rel="noopener">WhatsApp: +90 501 130 67 52</a>
+      <a class="btn secondary" href="tel:+905011306752">Telefonla Ara</a>
+    </div>
+    <div class="order-box">
+      <form id="orderForm">
+        <div><label for="name">Adın / Kullanıcı adın</label><input id="name" required placeholder="Örn. Patronox"></div>
+        <div><label for="type">Sunucu türü</label><select id="type"><option>FiveM / Roleplay</option><option>Polis Departmanı</option><option>Aile / Çete</option><option>Oyun Topluluğu</option><option>Diğer / Özel</option></select></div>
+        <div class="field full"><label for="details">Nasıl bir sunucu istiyorsun?</label><textarea id="details" required placeholder="Kanal yapısı, roller, botlar, renkler ve istediğin diğer özellikleri yaz..."></textarea></div>
+        <div><label for="budget">Bütçe (isteğe bağlı)</label><input id="budget" placeholder="Örn. 500 TL"></div>
+        <div><label for="contact">Discord kullanıcı adın</label><input id="contact" placeholder="Örn. kullanici"></div>
+        <p class="form-note">Not: WhatsApp sipariş gönderimini açmak için aşağıdaki dosyadaki telefon numarası ayarına kendi numaranı eklemelisin. Şimdilik örnek numara tanımlı değildir.</p>
+        <button class="btn form-submit" type="submit">Siparişi WhatsApp'ta Gönder ↗</button>
+      </form>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Patronox Discord Sunucu Tasarım Şirketi</span><span>Topluluğuna özel, düzenli ve profesyonel.</span></div></footer>
+<script>
+  // WhatsApp numaranı ülke koduyla, + işareti olmadan yaz. Örnek: 905xxxxxxxxx
+  const WHATSAPP_NUMBER = "905011306752";
+  document.getElementById("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (WHATSAPP_NUMBER.includes("X")) {
+      alert("WhatsApp siparişini etkinleştirmek için index.html dosyasındaki WHATSAPP_NUMBER alanına kendi numaranı eklemelisin.");
+      return;
+    }
+    const val = id => document.getElementById(id).value.trim();
+    const message = `Merhaba Patronox! Özel Discord sunucusu siparişi vermek istiyorum.%0A%0AAd/Kullanıcı: ${encodeURIComponent(val("name"))}%0ASunucu türü: ${encodeURIComponent(val("type"))}%0ADetaylar: ${encodeURIComponent(val("details"))}%0ABütçe: ${encodeURIComponent(val("budget") || "Belirtilmedi")}%0ADiscord: ${encodeURIComponent(val("contact") || "Belirtilmedi")}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+  });
+</script>
+</body>
+</html>

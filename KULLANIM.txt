@@ -1,0 +1,13 @@
+PATRONOX WEB SİTESİ — İLK SÜRÜM
+
+1) index.html dosyasını çift tıklayarak tarayıcıda önizleyebilirsin.
+2) WhatsApp siparişini açmak için index.html dosyasını Not Defteri ile aç.
+3) En alttaki WHATSAPP_NUMBER = "905XXXXXXXXX" satırını bul.
+4) X'ler yerine telefon numaranı ülke koduyla, + işareti ve boşluk olmadan yaz.
+   Örnek biçim: 905xxxxxxxxx
+5) Kaydet.
+
+Bu ilk sürüm statik bir web sitesidir. Henüz internette yayınlanmış değildir ve yönetim paneli/veritabanı içermez.
+Ücretsiz yayınlama aşamasında GitHub Pages veya Netlify gibi bir hizmete yükleyebiliriz.
+
+İletişim numarası siteye eklendi: +90 501 130 67 52
